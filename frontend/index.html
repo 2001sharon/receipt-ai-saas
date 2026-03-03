@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La Glace AI Manager</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50 font-sans">
+    <nav class="bg-white shadow-sm p-4">
+        <h1 class="text-2xl font-bold text-pink-600">La Glace AI Manager</h1>
+    </nav>
+
+    <div class="max-w-4xl mx-auto p-6">
+        <div class="bg-white rounded-xl shadow-md p-8 mb-6 border-2 border-dashed border-pink-200 text-center">
+            <h2 class="text-xl font-semibold mb-4">Snap a Product Photo</h2>
+            <button onclick="simulateScan()" class="bg-pink-500 text-white px-8 py-3 rounded-full font-bold hover:bg-pink-600 transition">
+                Start AI Scanner
+            </button>
+        </div>
+
+        <div id="result" class="hidden bg-green-50 border-l-4 border-green-500 p-6 rounded-lg shadow-sm">
+            <h3 class="text-lg font-bold text-green-800">Product Detected!</h3>
+            <p id="product-name" class="text-2xl text-gray-800 font-medium"></p>
+            <p id="product-price" class="text-xl text-pink-600 font-bold mt-2"></p>
+            <button class="mt-4 bg-gray-800 text-white px-4 py-2 rounded text-sm">Add to Receipt</button>
+        </div>
+    </div>
+
+    <script>
+        async function simulateScan() {
+            // This tells the frontend to talk to your running Backend!
+            // We use 'serum' as a test since it's in your PRODUCT_KNOWLEDGE
+            const response = await fetch('http://127.0.0.1:8000/check-item?name=serum');
+            const data = await response.json();
+            
+            document.getElementById('result').classList.remove('hidden');
+            document.getElementById('product-name').innerText = data.name;
+            document.getElementById('product-price').innerText = "KES " + data.price;
+        }
+    </script>
+</body>
+</html>
